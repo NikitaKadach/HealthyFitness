@@ -63,8 +63,8 @@ var app = builder.Build();
 var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "uploads");
 Directory.CreateDirectory(uploadsPath);
 
-if (!app.Environment.IsDevelopment())
-    app.UseHttpsRedirection();
+// if (!app.Environment.IsDevelopment())
+ //   app.UseHttpsRedirection();
 
 // Подключаем политику CORS
 app.UseCors("AllowFrontend");
