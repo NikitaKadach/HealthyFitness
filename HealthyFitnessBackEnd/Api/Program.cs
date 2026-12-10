@@ -79,17 +79,16 @@ app.UseAuthorization();
 app.MapControllers();
 
 // Демо-аккаунты (therapist@demo.ru, admin@demo.ru / demo1234) — только в Development
-if (app.Environment.IsDevelopment())
+try
 {
-    try
-    {
-        using var scope = app.Services.CreateScope();
-        await DemoSeeder.SeedAsync(scope.ServiceProvider);
-    }
-    catch (Exception ex)
-    {
-        app.Logger.LogWarning(ex, "Не удалось создать демо-аккаунты. Применена ли миграция (dotnet ef database update)?");
-    }
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+    await DemoSeeder.SeedAsync(scope.ServiceProvider);
+}
+catch (Exception ex)
+{
+    app.Logger.LogWarning(ex, "Ошибка при миграции или создании демо-аккаунтов.");
 }
 
 app.Run();
