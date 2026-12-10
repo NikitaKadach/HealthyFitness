@@ -240,17 +240,3 @@ legend { font: 700 1rem/1 var(--display); letter-spacing: .02em; padding-right: 
 code { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; font-size: .88em; }
 
 /* легенды */
-.legends { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
-.legend { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left; padding: 0; transition: transform .12s, box-shadow .12s; color: inherit; font: inherit; }
-.legend:hover { transform: translateY(-2px); }
-.legend-media { aspect-ratio: 4 / 3; background: var(--accent-soft); border-bottom: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); overflow: hidden; }
-.legend-media img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.3) contrast(1.03); }
-.figure { width: 38%; height: auto; }
-.legend-body { padding: 1rem; display: flex; flex-direction: column; gap: .35rem; }
-.legend-body h3 { font: 700 1.05rem/1.2 var(--display); margin: 0; }
-.legend-body p { margin: 0; font-size: .92rem; }
-.legend-body .titles { font-weight: 500; color: var(--orange); }
-.legend-workout { margin-top: .25rem; border-top: 1px dashed var(--line); padding-top: .6rem; font-size: .88rem; }
-.legend-workout table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-.legend-workout td { padding: .18rem 0; border-bottom: 1px solid var(--line); }
-.legend-workout td:last-child { text-align: right; color: var(--muted); white-space: nowrap; }

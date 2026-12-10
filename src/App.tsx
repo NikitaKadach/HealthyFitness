@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import Auth from './Auth'
 import Consent from './Consent'
 import Questionnaire from './Questionnaire'
-import Legends from './Legends'
 import Health from './Health'
 import Chat from './Chat'
 import Therapist from './Therapist'
@@ -13,11 +12,10 @@ import { api, getToken } from './store'
 import { useTheme } from './theme'
 import type { Profile, Role, User, Workout } from './types'
 
-type Tab = 'workouts' | 'exercises' | 'legends' | 'health' | 'chat' | 'profile' | 'builder' | 'patients' | 'admin'
+type Tab = 'workouts' | 'exercises'| 'health' | 'chat' | 'profile' | 'builder' | 'patients' | 'admin'
 const TABS: { id: Tab; label: string; roles: Role[] }[] = [
   { id: 'workouts', label: 'Тренировки', roles: ['patient'] },
   { id: 'exercises', label: 'Упражнения', roles: ['patient', 'therapist', 'admin'] },
-  { id: 'legends', label: 'Золотая эра', roles: ['patient', 'therapist', 'admin'] },
   { id: 'health', label: 'Здоровье', roles: ['patient'] },
   { id: 'chat', label: 'Чат', roles: ['patient', 'therapist'] },
   { id: 'patients', label: 'Мои пациенты', roles: ['therapist'] },
@@ -25,7 +23,8 @@ const TABS: { id: Tab; label: string; roles: Role[] }[] = [
   { id: 'profile', label: 'Анкета', roles: ['patient', 'therapist', 'admin'] },
 ]
 const DEFAULT_TAB: Record<Role, Tab> = { patient: 'workouts', therapist: 'patients', admin: 'admin' }
-const allowed = (tab: Tab, role: Role) => TABS.some((t) => t.id === tab && t.roles.includes(role))
+const allowed = (tab: Tab, role: Role) =>
+  (tab === 'builder' && role === 'patient') || TABS.some((t) => t.id === tab && t.roles.includes(role))
 
 const ROLE_LABEL: Record<Role, string> = { patient: 'Пациент', therapist: 'Физиотерапевт', admin: 'Админ' }
 
@@ -140,7 +139,6 @@ export default function App() {
           <WorkoutList user={user} custom={custom} conditions={conditions} onCreate={() => setTab('builder')} onDelete={deleteWorkout} />
         )}
         {tab === 'exercises' && <ExerciseList isAdmin={user.role === 'admin'} conditions={conditions} />}
-        {tab === 'legends' && <Legends />}
         {tab === 'health' && user.profile && <Health user={user} />}
         {tab === 'chat' && <Chat user={user} />}
         {tab === 'patients' && <Therapist therapist={user} />}
