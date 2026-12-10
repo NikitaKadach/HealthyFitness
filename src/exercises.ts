@@ -33,11 +33,18 @@ function loadJson<T>(url: string): Promise<T> {
     return r.json() as Promise<T>
   })
 }
-const loadIndex = () => (indexPromise ??= loadJson<Exercise[]>('/data/index.json').catch((e) => { indexPromise = null; throw e }))
+const loadIndex = () =>
+  (indexPromise ??= loadJson<Exercise[]>(`${import.meta.env.BASE_URL}data/index.json`).catch((e) => {
+    indexPromise = null
+    throw e
+  }))
 const loadSteps = (lang: Lang) => {
   let p = stepsPromises.get(lang)
   if (!p) {
-    p = loadJson<Record<string, string[]>>(`/data/steps.${lang}.json`).catch((e) => { stepsPromises.delete(lang); throw e })
+    p = loadJson<Record<string, string[]>>(`${import.meta.env.BASE_URL}data/steps.${lang}.json`).catch((e) => {
+      stepsPromises.delete(lang)
+      throw e
+    })
     stepsPromises.set(lang, p)
   }
   return p
