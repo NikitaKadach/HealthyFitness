@@ -4,8 +4,9 @@ WORKDIR /src
 
 COPY . .
 
-RUN dotnet restore "Api/Api.csproj"
-RUN dotnet publish "Api/Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN PROJECT_PATH=$(find . -name "Api.csproj" | head -n 1) && \
+    dotnet restore "$PROJECT_PATH" && \
+    dotnet publish "$PROJECT_PATH" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM ${REGISTRY}/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
