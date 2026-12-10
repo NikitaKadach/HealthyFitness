@@ -1,10 +1,8 @@
-ROM https://microsoft.com AS build
+FROM https://microsoft.com AS build
 WORKDIR /src
 
-# Копируем все проекты (Api, Application, Domain, Infrastructure)
 COPY . .
 
-# Восстанавливаем зависимости и собираем проект Api
 RUN dotnet restore "Api/Api.csproj"
 RUN dotnet publish "Api/Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
