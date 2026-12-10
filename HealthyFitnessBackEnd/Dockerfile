@@ -1,4 +1,5 @@
-FROM dotnet/sdk:10.0 AS build
+ARG REGISTRY=https://microsoft.com
+FROM ${REGISTRY}/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY . .
@@ -6,7 +7,7 @@ COPY . .
 RUN dotnet restore "Api/Api.csproj"
 RUN dotnet publish "Api/Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-FROM dotnet/aspnet:10.0 AS runtime
+FROM ${REGISTRY}/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 
