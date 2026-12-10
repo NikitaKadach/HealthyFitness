@@ -1,4 +1,4 @@
-FROM https://microsoft.com AS build
+FROM dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY . .
@@ -6,7 +6,7 @@ COPY . .
 RUN dotnet restore "Api/Api.csproj"
 RUN dotnet publish "Api/Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-FROM https://microsoft.com AS runtime
+FROM dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 
