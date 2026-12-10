@@ -1,6 +1,6 @@
 import type { Assignment, ChatMessage, CustomExercise, PatientComment, Profile, Role, User, WeightEntry, Workout } from './types'
 
-export const API_BASE: string = 'http://localhost:5000'
+export const API_BASE: string = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 const TOKEN_KEY = 'hf_token'
 export const RESET_CODE = '123456'
