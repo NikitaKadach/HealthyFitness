@@ -20,8 +20,6 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
-        env: VITE_API_URL: https://healthy-fitness-api.onrender.com
-        
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
