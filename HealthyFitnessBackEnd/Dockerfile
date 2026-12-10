@@ -1,4 +1,4 @@
-ARG REGISTRY=https://microsoft.com
+ARG REGISTRY
 FROM ${REGISTRY}/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
